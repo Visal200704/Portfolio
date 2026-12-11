@@ -123,7 +123,9 @@
       });
       document.documentElement.lang = lang === "km" ? "km" : "en";
       document.title = MSG[lang].title;
-      document.querySelectorAll("#langToggle [data-l]").forEach((s) => s.classList.toggle("on", s.dataset.l === lang));
+      document.querySelectorAll("#langMenu [data-lang]").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
+      const code = document.getElementById("langCode");
+      if (code) code.textContent = lang === "km" ? "KH" : "EN";
       try { localStorage.setItem("lang", lang); } catch (e) {}
       listeners.forEach((fn) => fn(lang));
     },
@@ -134,6 +136,14 @@
   let start = q || (() => { try { return localStorage.getItem("lang"); } catch (e) { return null; } })() || "en";
   if (start !== "km") start = "en";
 
-  document.getElementById("langToggle").addEventListener("click", () => I18N.set(I18N.lang === "km" ? "en" : "km"));
+  const wrap = document.getElementById("langWrap");
+  const toggle = document.getElementById("langToggle");
+  const setOpen = (o) => { wrap.classList.toggle("open", o); toggle.setAttribute("aria-expanded", o); };
+  toggle.addEventListener("click", (e) => { e.stopPropagation(); setOpen(!wrap.classList.contains("open")); });
+  document.querySelectorAll("#langMenu [data-lang]").forEach((b) =>
+    b.addEventListener("click", () => { I18N.set(b.dataset.lang); setOpen(false); })
+  );
+  document.addEventListener("click", (e) => { if (!wrap.contains(e.target)) setOpen(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
   I18N.start = start;
 })();

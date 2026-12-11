@@ -90,7 +90,7 @@ button { font: inherit; color: inherit; }
   backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
   box-shadow: var(--shadow); max-width: 100%;
 }
-.logo { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; }
+.logo { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; }
 .logo i { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .nav__links { display: flex; gap: 4px; }
 .nav__links a { padding: 8px 16px; border-radius: 999px; color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: 0.2s; }
@@ -116,7 +116,7 @@ button { font: inherit; color: inherit; }
 }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); animation: ping 2s infinite; }
 @keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
-h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.05; letter-spacing: -0.04em; margin: 24px 0 20px; font-weight: 700; }
+h1 { font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.05; letter-spacing: -0.04em; margin: 24px 0 20px; font-weight: 700; }
 .h1-sub { display: inline-block; margin-top: 8px; font-size: 0.62em; letter-spacing: -0.02em; color: var(--muted); font-weight: 600; }
 .typed { color: var(--text); }
 .caret { display: inline-block; width: 3px; height: 0.9em; margin-left: 4px; vertical-align: -0.1em; background: var(--a2); animation: blink 1s steps(1) infinite; }
@@ -158,8 +158,8 @@ h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(2.6rem, 6vw, 4.6
 .eyebrow { display: inline-block; font-family: "JetBrains Mono", monospace; color: var(--a2); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 14px; }
 .eyebrow::before { content: "// "; opacity: 0.6; }
 .eyebrow--light { color: #bcd2ff; }
-h2 { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -0.03em; font-weight: 700; }
-h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; }
+h2 { font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -0.03em; font-weight: 700; }
+h3 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; }
 
 /* spotlight hover card */
 .spot { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--border); border-radius: var(--r); backdrop-filter: blur(10px); transition: transform 0.3s, border-color 0.3s; }
@@ -179,7 +179,7 @@ h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; font-weight: 6
 .t-about { grid-column: span 2; grid-row: span 2; }
 .t-about p + p { margin-top: 14px; }
 .t-stat { display: flex; flex-direction: column; justify-content: center; }
-.t-stat b { font-family: "Space Grotesk", sans-serif; font-size: 3.4rem; line-height: 1; font-weight: 700; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.t-stat b { font-family: "Plus Jakarta Sans", sans-serif; font-size: 3.4rem; line-height: 1; font-weight: 700; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .t-stat sup { font-size: 1.1rem; }
 .t-stat > span { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
 .t-card { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
@@ -221,7 +221,7 @@ h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; font-weight: 6
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
 .step { padding: 30px 26px; }
 .step:hover { transform: translateY(-6px); }
-.step b { font-family: "Space Grotesk", sans-serif; font-size: 3rem; line-height: 1; font-weight: 700; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--a1) 70%, transparent); }
+.step b { font-family: "Plus Jakarta Sans", sans-serif; font-size: 3rem; line-height: 1; font-weight: 700; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--a1) 70%, transparent); }
 .step h3 { margin: 16px 0 8px; }
 .step p { color: var(--muted); font-size: 0.94rem; }
 
@@ -268,30 +268,53 @@ h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; font-weight: 6
 .reveal.in { opacity: 1; transform: none; filter: none; }
 
 
-/* ---------- Language switch ---------- */
-.lang { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); cursor: pointer; }
-.lang span { padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: var(--muted); transition: 0.25s; line-height: 1.3; }
-.lang span.on { background: var(--grad); color: #fff; box-shadow: 0 6px 16px -8px var(--a1); }
-.lang:hover { border-color: var(--a2); }
+/* ---------- Language menu ---------- */
+.langwrap { position: relative; }
+.lang-btn { position: relative; }
+.lang-btn .ic { width: 19px; height: 19px; }
+.lang-code {
+  position: absolute; right: -5px; bottom: -4px; min-width: 19px; padding: 1px 4px; border-radius: 999px; text-align: center;
+  font: 700 0.58rem/1.5 "Inter", sans-serif; letter-spacing: 0.02em; color: #fff; background: var(--grad); border: 2px solid var(--bg-2);
+}
+.lang-btn[aria-expanded="true"] { border-color: var(--a2); background: color-mix(in srgb, var(--a1) 18%, transparent); }
+.lang-menu {
+  position: absolute; right: 0; top: calc(100% + 14px); min-width: 190px; padding: 6px; border-radius: 18px;
+  background: color-mix(in srgb, var(--card-solid) 92%, transparent); border: 1px solid var(--border);
+  backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); box-shadow: var(--shadow);
+  opacity: 0; transform: translateY(-8px) scale(0.97); transform-origin: top right; pointer-events: none; transition: 0.22s ease; z-index: 70;
+}
+.langwrap.open .lang-menu { opacity: 1; transform: none; pointer-events: auto; }
+.lang-menu button {
+  width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 0; background: transparent;
+  color: var(--text); font-size: 0.92rem; font-weight: 500; cursor: pointer; text-align: left; transition: background 0.2s;
+}
+.lang-menu button:hover { background: var(--card); }
+.lang-menu button .kh { font-family: "Noto Sans Khmer", sans-serif; }
+.lang-menu .flag { width: 24px; height: 24px; flex: none; border-radius: 50%; box-shadow: 0 0 0 1px var(--border); }
+.lang-menu .tick { margin-left: auto; width: 16px; height: 16px; stroke-width: 3; color: var(--a2); opacity: 0; }
+.lang-menu button.on { background: color-mix(in srgb, var(--a1) 16%, transparent); }
+.lang-menu button.on .tick { opacity: 1; }
 
 /* ---------- Khmer typography ---------- */
 html[lang="km"] body,
-html[lang="km"] h1, html[lang="km"] h2, html[lang="km"] h3, html[lang="km"] .btn, html[lang="km"] .lang span,
-html[lang="km"] .eyebrow, html[lang="km"] .logo {
-  font-family: "Kantumruy Pro", "Noto Sans Khmer", "Leelawadee UI", "Khmer UI", "Nirmala UI", sans-serif;
+html[lang="km"] h1, html[lang="km"] h2, html[lang="km"] h3, html[lang="km"] .btn,
+html[lang="km"] .eyebrow, html[lang="km"] .logo, html[lang="km"] .soft__label {
+  font-family: "Noto Sans Khmer", "Leelawadee UI", "Khmer UI", "Nirmala UI", sans-serif;
 }
-html[lang="km"] body { line-height: 1.85; }
-html[lang="km"] h1 { line-height: 1.35; letter-spacing: 0; font-size: clamp(2.2rem, 5vw, 3.8rem); }
-html[lang="km"] h2 { line-height: 1.4; letter-spacing: 0; }
-html[lang="km"] h3 { letter-spacing: 0; }
-html[lang="km"] h1, html[lang="km"] h2 { text-wrap: balance; }
-html[lang="km"] .h1-sub { letter-spacing: 0; line-height: 1.6; }
-html[lang="km"] .eyebrow, html[lang="km"] .soft__label, html[lang="km"] .ccard small, html[lang="km"] .t-facts span {
-  letter-spacing: 0; text-transform: none; font-size: 0.85rem;
+html[lang="km"] body { line-height: 1.9; font-weight: 400; }
+html[lang="km"] h1, html[lang="km"] h2 { font-weight: 700; letter-spacing: 0; text-wrap: balance; }
+html[lang="km"] h1 { line-height: 1.4; font-size: clamp(2.1rem, 4.8vw, 3.5rem); }
+html[lang="km"] h2 { line-height: 1.45; font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
+html[lang="km"] h3 { font-weight: 600; letter-spacing: 0; }
+html[lang="km"] .h1-sub { letter-spacing: 0; line-height: 1.7; font-weight: 600; }
+html[lang="km"] .eyebrow, html[lang="km"] .soft__label, html[lang="km"] .ccard small, html[lang="km"] .t-facts span, html[lang="km"] .t-stat > span {
+  letter-spacing: 0; text-transform: none; font-size: 0.85rem; font-weight: 500;
 }
-html[lang="km"] .eyebrow::before { content: "// "; }
+html[lang="km"] .eyebrow { font-size: 0.9rem; }
 html[lang="km"] .nav__links a { font-size: 0.88rem; padding: 8px 12px; }
-html[lang="km"] .step b { font-family: "Space Grotesk", sans-serif; }
+html[lang="km"] .btn { font-weight: 600; }
+html[lang="km"] .lead, html[lang="km"] .tile p, html[lang="km"] .skill p, html[lang="km"] .step p, html[lang="km"] .tl p { font-size: 0.97rem; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .hero__grid { grid-template-columns: 1fr; text-align: center; }

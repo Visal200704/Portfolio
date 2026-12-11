@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -36,6 +36,7 @@
       <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
       <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+      <symbol id="i-translate" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></symbol>
       <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></symbol>
     </defs>
   </svg>
@@ -58,9 +59,15 @@
         <a href="#contact">Contact</a>
       </div>
       <div class="nav__actions">
-        <button class="lang" id="langToggle" type="button" aria-label="Switch language / ប្តូរភាសា" data-no-i18n>
-          <span data-l="en">EN</span><span data-l="km">ខ្មែរ</span>
-        </button>
+        <div class="langwrap" id="langWrap" data-no-i18n>
+          <button class="icon-btn lang-btn" id="langToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language / ភាសា">
+            <svg class="ic"><use href="#i-translate"/></svg><span class="lang-code" id="langCode">EN</span>
+          </button>
+          <ul class="lang-menu" id="langMenu" role="menu">
+            <li role="none"><button type="button" role="menuitem" data-lang="en"><svg class="flag" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="fcu"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#fcu)"><rect width="24" height="24" fill="#012169"/><path d="M0 0l24 24M24 0L0 24" stroke="#fff" stroke-width="4.5"/><path d="M0 0l24 24M24 0L0 24" stroke="#C8102E" stroke-width="1.6"/><path d="M12 0v24M0 12h24" stroke="#fff" stroke-width="7"/><path d="M12 0v24M0 12h24" stroke="#C8102E" stroke-width="4"/></g></svg><span>English</span><svg class="ic tick"><use href="#i-check"/></svg></button></li>
+            <li role="none"><button type="button" role="menuitem" data-lang="km"><svg class="flag" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="fck"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#fck)"><rect width="24" height="24" fill="#032EA1"/><rect y="6" width="24" height="12" fill="#E00025"/><g fill="#fff"><rect x="5.5" y="14.2" width="13" height="1.4"/><rect x="7" y="12.4" width="10" height="1.4"/><rect x="8.2" y="10.6" width="1.4" height="1.8"/><rect x="14.4" y="10.6" width="1.4" height="1.8"/><path d="M10.4 12.4V9.2L12 6.4l1.6 2.8v3.2z"/><rect x="10.4" y="9.2" width="3.2" height=".6" fill="#E00025"/></g></g></svg><span class="kh">ភាសាខ្មែរ</span><svg class="ic tick"><use href="#i-check"/></svg></button></li>
+          </ul>
+        </div>
         <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
           <svg class="ic i-moon"><use href="#i-moon"/></svg>
           <svg class="ic i-sun"><use href="#i-sun"/></svg>
