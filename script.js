@@ -122,42 +122,6 @@ const co = new IntersectionObserver(
 );
 counters.forEach((c) => co.observe(c));
 
-// ---------- Terminal animation ----------
-const termBody = document.getElementById("termBody");
-const script = [
-  ["$ ", "p", "ticket open --issue \"PC will not boot\""],
-  ["  ", "dim", "[1/4] Listening ... gathered symptoms from user"],
-  ["  ", "dim", "[2/4] Diagnosing ... checking power, RAM, storage"],
-  ["  ", "ok", "[3/4] Fix applied ... component reseated, OS boots"],
-  ["  ", "ok", "[4/4] Documented ... notes saved to knowledge base"],
-  ["$ ", "p", "ticket close --status resolved"],
-  ["  ", "ok", "Done. User is happy. Ready for the next ticket."],
-];
-let started = false;
-function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
-function runTerminal() {
-  if (reduce) {
-    termBody.innerHTML = script.map(([pre, cls, txt]) => `<span class="${cls}">${esc(pre + txt)}</span>`).join("\n");
-    return;
-  }
-  let line = 0, ch = 0, html = "";
-  (function step() {
-    if (line >= script.length) { termBody.innerHTML = html + '<span class="cur"></span>'; return; }
-    const [pre, cls, txt] = script[line];
-    const isCmd = cls === "p";
-    const shown = isCmd ? txt.slice(0, ch) : txt;
-    const cur = `<span class="${cls}">${esc(pre + shown)}</span>`;
-    termBody.innerHTML = html + cur + '<span class="cur"></span>';
-    if (isCmd && ch < txt.length) { ch++; return setTimeout(step, 32); }
-    html += cur + "\n";
-    line++; ch = 0;
-    setTimeout(step, isCmd ? 450 : 650);
-  })();
-}
-new IntersectionObserver((entries, o) => {
-  if (entries[0].isIntersecting && !started) { started = true; runTerminal(); o.disconnect(); }
-}, { threshold: 0.4 }).observe(document.getElementById("terminal"));
-
 // ---------- Copy to clipboard ----------
 const toast = document.getElementById("toast");
 document.querySelectorAll(".copy").forEach((b) =>

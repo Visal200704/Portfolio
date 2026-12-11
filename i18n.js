@@ -48,10 +48,6 @@
       "ប្រើ Microsoft Office និង Google Docs បានស្ទាត់ សម្រាប់ឯកសារ និងការងារប្រចាំថ្ងៃ។",
     "Soft skills": "ជំនាញទន់", "Problem solving": "ដោះស្រាយបញ្ហា", "Clear communication": "ទំនាក់ទំនងច្បាស់លាស់",
     "Patience with users": "អត់ធ្មត់ជាមួយអ្នកប្រើ", "Teamwork": "ការងារជាក្រុម", "Fast learner": "រៀនលឿន",
-    // mindset
-    "Mindset": "ផ្នត់គំនិត", "Calm under pressure,": "ស្ងប់ស្ងាត់ក្រោមសម្ពាធ", "methodical": "មានវិធីសាស្ត្រ", "by habit": "ជាទម្លាប់",
-    "Every ticket gets the same careful treatment: understand, diagnose, fix, verify and document.":
-      "រាល់ Ticket ទទួលបានការយកចិត្តទុកដាក់ដូចគ្នា៖ យល់ វិភាគ ជួសជុល ផ្ទៀងផ្ទាត់ និងកត់ត្រា។",
     // process
     "How I help": "របៀបដែលខ្ញុំជួយ", "A simple": "", "support process": "ដំណើរការជំនួយដ៏សាមញ្ញ",
     "Listen": "ស្តាប់", "Understand the problem and how it affects the user.": "យល់ពីបញ្ហា និងរបៀបដែលវាប៉ះពាល់ដល់អ្នកប្រើ។",
@@ -97,7 +93,7 @@
     acceptNode(n) {
       if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
       const p = n.parentElement;
-      if (!p || p.closest("script, style, svg, [data-no-i18n], .terminal, .marquee, #year, [data-count]")) return NodeFilter.FILTER_REJECT;
+      if (!p || p.closest("script, style, svg, [data-no-i18n], .marquee, #year, [data-count]")) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     },
   });
