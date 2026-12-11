@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -58,6 +58,9 @@
         <a href="#contact">Contact</a>
       </div>
       <div class="nav__actions">
+        <button class="lang" id="langToggle" type="button" aria-label="Switch language / ប្តូរភាសា" data-no-i18n>
+          <span data-l="en">EN</span><span data-l="km">ខ្មែរ</span>
+        </button>
         <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
           <svg class="ic i-moon"><use href="#i-moon"/></svg>
           <svg class="ic i-sun"><use href="#i-sun"/></svg>
@@ -78,7 +81,7 @@
           <span class="pill reveal"><i class="dot"></i> Available for IT Support roles</span>
           <h1 class="reveal">
             Hi, I'm <span class="grad">KHI VISAL</span><br />
-            <span class="h1-sub">I'm an <span class="typed" id="typed"></span><span class="caret"></span></span>
+            <span class="h1-sub">I'm an <span class="typed" id="typed" data-no-i18n></span><span class="caret"></span></span>
           </h1>
           <p class="lead reveal">
             Fourth-year Computer Science student at RUPP and IT Support graduate.
@@ -322,6 +325,7 @@
   </footer>
   <div class="toast" id="toast" role="status">Copied!</div>
 
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -62,23 +62,27 @@ const spy = new IntersectionObserver(
 document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
 
 // ---------- Typing effect ----------
-const words = ["IT Support", "Hardware Troubleshooter", "Networking Enthusiast", "Fast Learner"];
 const typedEl = document.getElementById("typed");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (reduce) {
-  typedEl.textContent = words[0];
-} else {
-  let w = 0, c = 0, del = false;
-  (function tick() {
-    const word = words[w];
-    typedEl.textContent = word.slice(0, c);
-    if (!del && c === word.length) { del = true; return setTimeout(tick, 1600); }
-    if (del && c === 0) { del = false; w = (w + 1) % words.length; return setTimeout(tick, 350); }
-    c += del ? -1 : 1;
-    setTimeout(tick, del ? 38 : 80);
-  })();
+let tw = 0, tc = 0, tdel = false, tTimer = null;
+const segmenter = window.Intl && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+const graphemes = (s) => (segmenter ? Array.from(segmenter.segment(s), (x) => x.segment) : Array.from(s));
+function typeTick() {
+  const list = I18N.words();
+  const word = graphemes(list[tw % list.length]);
+  typedEl.textContent = word.slice(0, tc).join("");
+  if (!tdel && tc === word.length) { tdel = true; tTimer = setTimeout(typeTick, 1600); return; }
+  if (tdel && tc === 0) { tdel = false; tw = (tw + 1) % list.length; tTimer = setTimeout(typeTick, 350); return; }
+  tc += tdel ? -1 : 1;
+  tTimer = setTimeout(typeTick, tdel ? 38 : 80);
 }
-
+function restartTyping() {
+  clearTimeout(tTimer);
+  tw = 0; tc = 0; tdel = false;
+  if (reduce) typedEl.textContent = I18N.words()[0];
+  else typeTick();
+}
+I18N.onChange(restartTyping);
 // ---------- Spotlight on cards ----------
 document.querySelectorAll(".spot").forEach((el) =>
   el.addEventListener("pointermove", (e) => {
@@ -158,11 +162,14 @@ new IntersectionObserver((entries, o) => {
 const toast = document.getElementById("toast");
 document.querySelectorAll(".copy").forEach((b) =>
   b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); toast.textContent = "Copied: " + b.dataset.copy; }
-    catch { toast.textContent = "Press Ctrl+C to copy: " + b.dataset.copy; }
+    try { await navigator.clipboard.writeText(b.dataset.copy); toast.textContent = I18N.msg("copied") + b.dataset.copy; }
+    catch { toast.textContent = I18N.msg("manual") + b.dataset.copy; }
     toast.classList.add("show");
     setTimeout(() => toast.classList.remove("show"), 1800);
   })
 );
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// ---------- Apply saved / URL language ----------
+I18N.set(I18N.start);

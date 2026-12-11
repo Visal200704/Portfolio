@@ -267,6 +267,31 @@ h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; font-weight: 6
 .reveal { opacity: 0; transform: translateY(30px); filter: blur(6px); transition: opacity 0.8s ease, transform 0.8s ease, filter 0.8s ease; }
 .reveal.in { opacity: 1; transform: none; filter: none; }
 
+
+/* ---------- Language switch ---------- */
+.lang { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); cursor: pointer; }
+.lang span { padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: var(--muted); transition: 0.25s; line-height: 1.3; }
+.lang span.on { background: var(--grad); color: #fff; box-shadow: 0 6px 16px -8px var(--a1); }
+.lang:hover { border-color: var(--a2); }
+
+/* ---------- Khmer typography ---------- */
+html[lang="km"] body,
+html[lang="km"] h1, html[lang="km"] h2, html[lang="km"] h3, html[lang="km"] .btn, html[lang="km"] .lang span,
+html[lang="km"] .eyebrow, html[lang="km"] .logo {
+  font-family: "Kantumruy Pro", "Noto Sans Khmer", "Leelawadee UI", "Khmer UI", "Nirmala UI", sans-serif;
+}
+html[lang="km"] body { line-height: 1.85; }
+html[lang="km"] h1 { line-height: 1.35; letter-spacing: 0; font-size: clamp(2.2rem, 5vw, 3.8rem); }
+html[lang="km"] h2 { line-height: 1.4; letter-spacing: 0; }
+html[lang="km"] h3 { letter-spacing: 0; }
+html[lang="km"] h1, html[lang="km"] h2 { text-wrap: balance; }
+html[lang="km"] .h1-sub { letter-spacing: 0; line-height: 1.6; }
+html[lang="km"] .eyebrow, html[lang="km"] .soft__label, html[lang="km"] .ccard small, html[lang="km"] .t-facts span {
+  letter-spacing: 0; text-transform: none; font-size: 0.85rem;
+}
+html[lang="km"] .eyebrow::before { content: "// "; }
+html[lang="km"] .nav__links a { font-size: 0.88rem; padding: 8px 12px; }
+html[lang="km"] .step b { font-family: "Space Grotesk", sans-serif; }
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .hero__grid { grid-template-columns: 1fr; text-align: center; }
