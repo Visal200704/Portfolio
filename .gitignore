@@ -1,0 +1,7 @@
+# publish only the website files
+/*
+!/index.html
+!/style.css
+!/script.js
+!/assets/
+!/.gitignore
